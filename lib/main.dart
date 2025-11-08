@@ -1,10 +1,12 @@
 import 'package:flutter/material.dart';
-import 'package:hooks_riverpod/hooks_riverpod.dart';
-import 'router/app_router.dart';
-import 'core/app_theme.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'core/di/injection_container.dart' as di;
+import 'features/home/presentation/pages/home_page.dart';
 
-void main() {
-  runApp(const ProviderScope(child: MyApp()));
+void main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  await di.init();
+  runApp(const MyApp());
 }
 
 class MyApp extends StatelessWidget {
@@ -12,11 +14,21 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
-      title: 'MyApp',
-      debugShowCheckedModeBanner: false,
-      initialRoute: '/',              // start at home
-      onGenerateRoute: AppRouter.generateRoute, // use our router
+    return ScreenUtilInit(
+      designSize: const Size(375, 812), // iPhone 11 Pro size as base
+      minTextAdapt: true,
+      splitScreenMode: true,
+      builder: (context, child) {
+        return MaterialApp(
+          title: 'Food Delivery App',
+          debugShowCheckedModeBanner: false,
+          theme: ThemeData(
+            colorScheme: ColorScheme.fromSeed(seedColor: Colors.green),
+            useMaterial3: true,
+          ),
+          home: const HomePage(),
+        );
+      },
     );
   }
 }
